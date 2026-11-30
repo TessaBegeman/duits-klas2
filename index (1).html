@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch entdecken! – Klas 2 VMBO</title>
+<style>
+:root{
+ --ink:#24313b;--muted:#66747a;--cream:#fff5cc;--yellow:#f6c944;--green:#a8d7b8;
+ --green-dark:#367d68;--red:#e85b45;--blue:#4b91c8;--orange:#f28a45;--paper:#fffdf6;
+ --line:#e7dfc8;--shadow:0 7px 0 rgba(50,74,63,.12),0 12px 25px rgba(50,74,63,.08)
+}
+*{box-sizing:border-box}body{margin:0;background:#f4f7ed;color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+header{background:var(--paper);border-bottom:3px solid #e8e2ce}
+.nav{max-width:1120px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:-.5px}
+.brand-icon{width:42px;height:42px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;font-size:22px;box-shadow:0 4px 0 #d9a92d}
+.flag{width:28px;height:19px;border-radius:3px;overflow:hidden;display:inline-flex;flex-direction:column;box-shadow:0 1px 3px #0003;vertical-align:middle}
+.flag i{height:33.33%}.black{background:#171717}.red{background:#dd3434}.gold{background:#f5c443}
+.nav small{color:var(--muted);font-weight:800;letter-spacing:1px}
+main{max-width:1120px;margin:auto;padding:25px 22px 65px}
+.hero{background:var(--cream);border:2px solid #eadb9d;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-image{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;object-position:center}
+.hero-caption{padding:22px 28px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-caption h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 7px;letter-spacing:-1.5px}
+.hero-caption h1 span{color:var(--red)}
+.hero-caption p{margin:0;color:#58665d;font-size:16px}
+.welcome-chip{background:#fff;border:2px solid #e8d68d;border-radius:999px;padding:10px 15px;font-weight:900;white-space:nowrap}
+.section-head{margin:34px 0 15px}
+h2{font-size:27px;margin:0 0 5px;letter-spacing:-.7px}
+.sub{color:var(--muted);margin:0}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.route{border:0;border-radius:19px;padding:0;text-align:left;background:transparent;overflow:visible;cursor:pointer;color:var(--ink);transition:transform .15s}
+.route:hover{transform:translateY(-4px)}
+.block-face{border:2px solid rgba(36,49,59,.12);border-radius:18px;padding:22px;min-height:188px;box-shadow:0 8px 0 rgba(36,49,59,.14),0 13px 20px rgba(36,49,59,.08);position:relative}
+.route.kader .block-face{background:#ffcf4c}.route.tl .block-face{background:#83c9df}
+.studs{display:flex;gap:9px;position:absolute;top:-9px;left:22px}
+.stud{width:21px;height:10px;border-radius:8px 8px 3px 3px;background:inherit;border:2px solid rgba(36,49,59,.12);border-bottom:0}
+.route-icon{font-size:31px;margin-bottom:8px}
+.route h3{font-size:25px;margin:0 0 5px}
+.route p{margin:0 0 15px;max-width:420px;color:#3e4d50}
+.route-action{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:900}
+.route.kader .route-action{color:#9a5410}.route.tl .route-action{color:#205d7d}
+.info{margin-top:22px;padding:15px 18px;background:#e4f2e7;border:2px solid #c5e0cb;border-radius:15px;color:#3f6653}
+.info b{color:#2c5946}
+.screen{display:none}.screen.active{display:block}
+.panel{max-width:560px;margin:26px auto;background:#fffdf6;border:2px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}
+.panel h2{text-align:center}.panel>p{text-align:center;color:var(--muted)}
+button.action{background:var(--green-dark);color:#fff;border:0;border-radius:11px;padding:12px 17px;font-weight:900;cursor:pointer}
+button.light{background:#f0f1e9;color:var(--ink);border:1px solid #dfe2d4;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.ms{width:100%;margin:12px 0;background:#fff;border:1px solid #d8ddda;border-radius:11px;padding:12px;font-weight:800;cursor:pointer}
+.note{background:#fff4d8;border:1px solid #e9d28c;border-radius:12px;padding:12px;color:#6b5823;font-size:13px;margin:13px 0}
+label{display:block;font-weight:800;font-size:13px;margin:10px 0 5px}
+input,select{width:100%;border:1px solid #cfd8d1;border-radius:10px;padding:11px;font:inherit;background:white}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:10px;border-radius:20px;background:#e8eee8;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:var(--green-dark)}
+.chapter-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.chapter{background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px}
+.chapter-num{background:#ffe5a0;border-radius:10px;padding:9px 11px;font-weight:900}
+.chapter-text{flex:1}.chapter-text b{display:block}.chapter-text small{color:var(--muted)}
+.lesson{background:#fffdf6;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0 20px}
+.word{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px}.word b{display:block}.word small{color:var(--muted)}
+.task{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}
+.task p{font-weight:850;margin:0 0 9px}.answers{display:flex;gap:8px;flex-wrap:wrap}.answers button{background:#edf3ee;border:1px solid #d6e3d8;border-radius:9px;padding:9px 12px;font-weight:750;cursor:pointer}
+.feedback{font-weight:850;margin-top:8px}.good{color:#26764e}.bad{color:#c63e38}
+footer{text-align:center;color:#839087;font-size:12px;padding:25px}
+@media(max-width:720px){.hero-image{min-height:190px;object-fit:cover}.hero-caption{padding:18px}.routes,.chapter-list,.stats{grid-template-columns:1fr}.welcome-chip{white-space:normal}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand"><span class="brand-icon">📚</span> Deutsch entdecken! <span class="flag"><i class="black"></i><i class="red"></i><i class="gold"></i></span></div><small>KLAS 2 · VMBO</small></div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <img class="hero-image" src="deutsch-illustratie.png" alt="Kleurrijke illustratie met Duitse herkenningspunten, schoolspullen en een Duitse vlag">
+  <div class="hero-caption"><div><h1>Hallo! <span>Willkommen!</span></h1><p>Ontdek de Duitse taal. Leer, oefen en speel op jouw eigen tempo.</p></div><div class="welcome-chip">🇩🇪 Los geht's!</div></div>
+ </div>
+ <div class="section-head"><h2>Kies jouw leerroute</h2><p class="sub">We beginnen bij de basis van het Duits en bouwen stap voor stap verder.</p></div>
+ <div class="routes">
+  <button class="route kader" onclick="openLogin('kader')"><div class="block-face"><div class="studs"><i class="stud"></i><i class="stud"></i><i class="stud"></i></div><div class="route-icon">🚀</div><h3>VMBO Kader</h3><p>Oefen stap voor stap met woorden, zinnen en handige voorbeelden.</p><span class="route-action">Start met Kader →</span></div></button>
+  <button class="route tl" onclick="openLogin('tl')"><div class="block-face"><div class="studs"><i class="stud"></i><i class="stud"></i><i class="stud"></i></div><div class="route-icon">🌟</div><h3>VMBO TL</h3><p>Ga zelfstandig aan de slag en ontdek extra taaluitdagingen.</p><span class="route-action">Start met TL →</span></div></button>
+ </div>
+ <div class="info"><b>Even voorstellen:</b> je zit in klas 2. We starten met de basis van het Duits. Veel succes en vooral veel plezier! 🇩🇪</div>
+</section>
+<section id="login" class="screen"><div class="panel"><div style="text-align:center;font-size:35px">🔐</div><h2>Welkom terug!</h2><p id="routeText">Log in op jouw leeromgeving.</p><button class="ms" onclick="demoLogin()">▦　Inloggen met Microsoft 365</button><div class="note">Microsoft-inlog wordt later door de school gekoppeld. Hieronder kun je alvast de voorbeeldomgeving bekijken.</div><label>Naam leerling</label><input id="student" value="Lisa"><label>Klas</label><select id="class"><option>2A</option><option>2B</option><option>2C</option><option>2D</option></select><button class="action" style="width:100%;margin-top:12px" onclick="demoLogin()">Open voorbeeldportaal</button><p><button class="light" onclick="show('home')">Terug</button></p></div></section>
+<section id="dashboard" class="screen"><div class="row"><div><small style="color:var(--green-dark);font-weight:900;letter-spacing:1px">MIJN LEEROMGEVING</small><h1 id="hello">Hallo, Lisa!</h1><div id="meta" class="sub">Klas 2A · VMBO Kader</div></div><button class="light" onclick="show('home')">Uitloggen</button></div><div class="stats"><div class="stat"><b id="done">0/8</b><span>Hoofdstukken afgerond</span></div><div class="stat"><b>8</b><span>Hoofdstukken in de leerlijn</span></div><div class="stat"><b id="level">Kader</b><span>Jouw leerroute</span></div></div><div class="panel" style="max-width:none;margin:0"><div class="row"><b>Mijn voortgang</b><b id="pct">0%</b></div><div class="progress"><span id="bar"></span></div></div><div class="section-head"><h2>Mijn hoofdstukken</h2></div><div class="chapter-list" id="chapterList"></div></section>
+<section id="lesson" class="screen"><button class="light" onclick="show('dashboard')">← Mijn overzicht</button><div class="lesson"><small style="color:var(--red);font-weight:900">KAPITEL 01 · HALLO!</small><h1>Ich stelle mich vor</h1><p class="sub">Je leert iemand begroeten en iets over jezelf vertellen.</p><h3>1. Begrüßen – Begroeten</h3><div class="words"><div class="word"><b>Hallo!</b><small>Hallo!</small></div><div class="word"><b>Guten Morgen!</b><small>Goedemorgen!</small></div><div class="word"><b>Guten Tag!</b><small>Goedendag!</small></div><div class="word"><b>Guten Abend!</b><small>Goedenavond!</small></div><div class="word"><b>Tschüss!</b><small>Doei!</small></div><div class="word"><b>Auf Wiedersehen!</b><small>Tot ziens!</small></div></div><h3>2. Über mich – Over mezelf</h3><div class="words"><div class="word"><b>Ich heiße …</b><small>Ik heet …</small></div><div class="word"><b>Ich bin … Jahre alt.</b><small>Ik ben … jaar oud.</small></div><div class="word"><b>Ich wohne in …</b><small>Ik woon in …</small></div><div class="word"><b>Wie heißt du?</b><small>Hoe heet jij?</small></div></div><h3>3. Üben – Oefenen</h3><div class="task"><p>Wat betekent 'Guten Morgen'?</p><div class="answers"><button onclick="answer(this,false)">Goedenavond</button><button onclick="answer(this,true)">Goedemorgen</button><button onclick="answer(this,false)">Tot ziens</button></div><div class="feedback"></div></div><div class="task"><p>Hoe zeg je 'Ik heet Lisa' in het Duits?</p><div class="answers"><button onclick="answer(this,false)">Ich bin Lisa.</button><button onclick="answer(this,true)">Ich heiße Lisa.</button><button onclick="answer(this,false)">Ich wohne Lisa.</button></div><div class="feedback"></div></div><div class="task"><p>Maak de zin af: Ich ____ in Groningen.</p><input id="fill" placeholder="Typ het Duitse woord"><button class="action" onclick="checkFill()">Controleer</button><div id="fillfb" class="feedback"></div></div><div class="task"><p>Kreativ – schrijf vier zinnen over jezelf in je schrift.</p><ol><li>Ich heiße …</li><li>Ich bin … Jahre alt.</li><li>Ich wohne in …</li><li>Ich komme aus den Niederlanden.</li></ol><p id="extra" class="sub"></p><label><input id="written" type="checkbox" style="width:auto"> Ik heb mijn profiel in mijn schrift geschreven.</label></div><button class="action" onclick="finish()">Hoofdstuk afronden</button><div id="finishfb" class="feedback"></div></div></section>
+</main><footer>Deutsch entdecken! · Klas 2 VMBO Kader / TL</footer>
+<script>
+let level='kader';const titles=[['Hallo! Ich stelle mich vor','Begroeten en jezelf voorstellen'],['Meine Familie','Praten over je familie'],['Meine Schule','Je school beschrijven'],['Mein Klassenzimmer','Voorwerpen in het lokaal'],['Meine Hobbys','Vertellen over vrije tijd'],['Wohnen und mein Zimmer','Je huis en kamer'],['Essen und Trinken','Eten en drinken'],['Zahlen und Uhrzeit','Getallen en de tijd']];
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function openLogin(v){level=v;document.getElementById('routeText').textContent='Gekozen leerroute: VMBO '+(v==='tl'?'TL':'Kader');show('login')}
+function demoLogin(){let n=document.getElementById('student').value.trim()||'Leerling',c=document.getElementById('class').value,l=level==='tl'?'TL':'Kader';document.getElementById('hello').textContent='Hallo, '+n+'!';document.getElementById('meta').textContent='Klas '+c+' · VMBO '+l;document.getElementById('level').textContent=l;document.getElementById('extra').textContent=level==='tl'?'Extra uitdaging: schrijf vijf zinnen en voeg je hobby en lievelingskleur toe.':'Extra: schrijf ook je lievelingskleur in het Duits.';render();show('dashboard')}
+function render(){let done=localStorage.getItem('deutsch2_'+level)==='yes';document.getElementById('chapterList').innerHTML=titles.map((c,i)=>`<div class="chapter"><div class="chapter-num">${String(i+1).padStart(2,'0')}</div><div class="chapter-text"><b>${c[0]}</b><small>${c[1]}</small></div>${i===0?`<button class="action" onclick="show('lesson')">${done?'Opnieuw bekijken':'Start'}</button>`:'<small>Binnenkort</small>'}</div>`).join('');document.getElementById('done').textContent=(done?1:0)+'/8';document.getElementById('pct').textContent=(done?13:0)+'%';document.getElementById('bar').style.width=(done?13:0)+'%'}
+function answer(btn,ok){let t=btn.closest('.task');t.querySelectorAll('button').forEach(b=>b.disabled=true);let f=t.querySelector('.feedback');f.textContent=ok?'Goed gedaan!':'Nog niet goed. Bekijk de woorden en probeer het opnieuw.';f.className='feedback '+(ok?'good':'bad')}
+function checkFill(){let ok=document.getElementById('fill').value.trim().toLowerCase()==='wohne',f=document.getElementById('fillfb');f.textContent=ok?'Helemaal goed!':'Het juiste antwoord is: wohne.';f.className='feedback '+(ok?'good':'bad')}
+function finish(){let f=document.getElementById('finishfb');if(!document.getElementById('written').checked){f.textContent='Maak eerst je profiel in je schrift en vink het daarna aan.';f.className='feedback bad';return}localStorage.setItem('deutsch2_'+level,'yes');f.textContent='Gut gemacht! Kapitel 1 is afgerond.';f.className='feedback good';render()}
+</script></body></html>
